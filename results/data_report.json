@@ -1,0 +1,38 @@
+{
+ "customers": 300,
+ "days": 1096,
+ "rows": 808596,
+ "rows_outside_range": 0,
+ "missing_gc_customer_days": 81,
+ "missing_gg_customer_days": 81,
+ "na_flagged_rows": 0,
+ "nan_values": 0,
+ "categories": {
+  "GC": 328719,
+  "GG": 328719,
+  "CL": 151158
+ },
+ "archive_md5": "1fa9db7870c4dfafd5323581e484eeaa",
+ "weather_shift_slots_train_year": -1,
+ "pv_ghi_corr_train_year_by_roll": {
+  "-3": 0.8896510848012782,
+  "-2": 0.9295445316552561,
+  "-1": 0.9452382093980849,
+  "0": 0.9359057099261175,
+  "1": 0.9024775046784597,
+  "2": 0.847348207508665,
+  "3": 0.7734292100935636
+ },
+ "pv_ghi_corr_by_shift": {
+  "-3": 0.8276496100896132,
+  "-2": 0.8903171030134506,
+  "-1": 0.9304714461734732,
+  "0": 0.9459775634428675,
+  "1": 0.936300529167073,
+  "2": 0.9022123629867447,
+  "3": 0.8461689087276976
+ },
+ "mean_annual_cons_kwh_per_home": 6654.17236328125,
+ "mean_annual_pv_kwh_per_home": 2127.585693359375,
+ "capacity_kwp_mean": 1.6833
+}

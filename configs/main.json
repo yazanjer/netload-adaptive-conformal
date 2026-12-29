@@ -1,0 +1,193 @@
+{
+ "alpha": 0.1,
+ "split": {
+  "train_start": "2010-07-08",
+  "calib_start": "2011-07-01",
+  "test_start": "2011-10-01",
+  "end": "2013-06-30"
+ },
+ "scenarios": [
+  "S0_static",
+  "S1_moderate",
+  "S2_rapid",
+  "S3_step"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "forecasters": [
+  "lgbm",
+  "qrf",
+  "lstm"
+ ],
+ "forecaster_cfg": {
+  "lgbm": {
+   "lr": 0.05,
+   "num_leaves": 31,
+   "rounds": 500,
+   "threads": 1
+  },
+  "qrf": {
+   "trees": 300,
+   "min_leaf": 10,
+   "threads": 1
+  },
+  "lstm": {
+   "hidden": 48,
+   "lr": 0.002,
+   "epochs": 300,
+   "patience": 20,
+   "threads": 1
+  }
+ },
+ "methods": {
+  "SCP": {
+   "kind": "static",
+   "score": "abs"
+  },
+  "CQR": {
+   "kind": "static",
+   "score": "cqr"
+  },
+  "Roll-CQR": {
+   "kind": "rolling",
+   "window": 90
+  },
+  "W-CQR": {
+   "kind": "weighted",
+   "rho": 0.99
+  },
+  "ACI": {
+   "kind": "aci",
+   "gamma": 0.01,
+   "window": 90
+  },
+  "AgACI": {
+   "kind": "agaci",
+   "gammas": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "window": 90
+  },
+  "ACI-HoD": {
+   "kind": "aci",
+   "gamma": 0.01,
+   "window": 90,
+   "group": "slot"
+  },
+  "AgACI-HoD": {
+   "kind": "agaci",
+   "gammas": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "window": 90,
+   "group": "slot"
+  }
+ },
+ "sensitivity": {
+  "ACI_g0.002": {
+   "kind": "aci",
+   "gamma": 0.002,
+   "window": 90
+  },
+  "ACI_g0.005": {
+   "kind": "aci",
+   "gamma": 0.005,
+   "window": 90
+  },
+  "ACI_g0.02": {
+   "kind": "aci",
+   "gamma": 0.02,
+   "window": 90
+  },
+  "ACI_g0.05": {
+   "kind": "aci",
+   "gamma": 0.05,
+   "window": 90
+  },
+  "Roll-CQR_W28": {
+   "kind": "rolling",
+   "window": 28
+  },
+  "Roll-CQR_W180": {
+   "kind": "rolling",
+   "window": 180
+  },
+  "W-CQR_rho0.95": {
+   "kind": "weighted",
+   "rho": 0.95
+  },
+  "W-CQR_rho0.995": {
+   "kind": "weighted",
+   "rho": 0.995
+  },
+  "AgACI-HoD_W28": {
+   "kind": "agaci",
+   "gammas": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "window": 28,
+   "group": "slot"
+  },
+  "AgACI-HoD_W180": {
+   "kind": "agaci",
+   "gammas": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "window": 180,
+   "group": "slot"
+  },
+  "ACI-HoD_g0.002": {
+   "kind": "aci",
+   "gamma": 0.002,
+   "window": 90,
+   "group": "slot"
+  },
+  "ACI-HoD_g0.05": {
+   "kind": "aci",
+   "gamma": 0.05,
+   "window": 90,
+   "group": "slot"
+  },
+  "Roll-CQR-HoD": {
+   "kind": "rolling",
+   "window": 90,
+   "group": "slot"
+  }
+ },
+ "sunny_k": 0.8,
+ "cloudy_k": 0.5,
+ "workers": 20
+}
